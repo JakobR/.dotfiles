@@ -8,7 +8,9 @@ export HOMEBREW_NO_INSTALL_CLEANUP=1
 export HOMEBREW_NO_AUTO_UPDATE=1
 
 EMACSCLIENT="${HOMEBREW_PREFIX}/bin/emacsclient"
-JR_OPEN="/usr/bin/open"
+function jr_open {
+    /usr/bin/open "${@}"
+}
 
 alias dtw='$HOME/server/dango/transmission-web.sh -f'
 alias dtr='$HOME/server/dango/transmission-remote.sh'

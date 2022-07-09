@@ -52,9 +52,9 @@ alias color_test='for code in {000..255}; do print -P -- "$code: %F{$code}Test%f
 
 function o {
     if [[ -z "${@}" ]] then
-        "${JR_OPEN}" .
+        jr_open .
     else
-        "${JR_OPEN}" "${@}"
+        jr_open "${@}"
     fi
 }
 
