@@ -1,7 +1,7 @@
 ; NOTE:
 ; To load this file, add the following to "~/.gitconfig-local":
 ; [include]
-;     path = ~/.gitconfig-mac
+;     path = ~/.dotfiles/gitconfig-mac
 
 [credential]
     helper = osxkeychain

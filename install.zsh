@@ -153,12 +153,11 @@ if [[ "$OSTYPE" =~ ^darwin ]] then
   echo_msg "Symlinking macOS specific files..."
   create_symlink_to_home 'xvimrc'
   create_symlink_to_home 'hammerspoon'
-  create_symlink_to_home 'gitconfig-mac'
 fi
 
 if [[ "$OSTYPE" =~ ^linux && -v WSL_DISTRO_NAME ]] then
   # Windows Subsystem for Linux
-  create_symlink_to_home 'gitconfig-wsl'
+  # (nothing for now)
 fi
 
 if [[ "$JR_UPDATE" = "true" ]] then
