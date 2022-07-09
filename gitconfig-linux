@@ -1,0 +1,9 @@
+; NOTE:
+; To load this file, add the following to "~/.gitconfig-local":
+; [include]
+;     path = ~/.dotfiles/gitconfig-linux
+
+[credential]
+    helper = libsecret
+
+; vim: ft=gitconfig
