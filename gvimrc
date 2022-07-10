@@ -83,7 +83,7 @@ if has("gui_macvim")
 
 elseif has('unix')   " This returns 1 on OSX as well, so be sure to keep it in the else block
     " See https://www.reddit.com/r/vim/comments/5oghfj/how_to_gracefully_degrade_font/
-    set guifont=Ubuntu\ Mono\ 12,Monospace\ 12
+    set guifont=DejaVu\ Sans\ Mono\ Book\ 12,Ubuntu\ Mono\ 12,Monospace\ 12
 
     " Map Alt-Digit to switch to tab
     map  <A-0> 0gt
@@ -106,6 +106,9 @@ elseif has('unix')   " This returns 1 on OSX as well, so be sure to keep it in t
     imap <A-8> <C-O>8gt
     map  <A-9> 9gt
     imap <A-9> <C-O>9gt
+
+    " Turn off menu bar
+    set guioptions-=m
 endif
 
 let g:nerdtree_tabs_open_on_gui_startup=0
@@ -114,7 +117,7 @@ let g:nerdtree_tabs_open_on_gui_startup=0
 let g:indentLine_color_gui = '#eee8d5'
 let g:indentLine_char = '│'
 
-" Start without toolbar
+" Turn off toolbar
 set guioptions-=T
 
 " Scrollbar on the left side is annoying
