@@ -73,7 +73,6 @@ function create_symlink {
     echo "Found correct link at $(echo_path $link_path)"
   else
     # Something else exists at original path. Move it out of the way.
-    # TODO: Extract this into a separate function, so we can use it to move .emacs out of the way (see TODO below)
     if [[ -e "$link_path" ]] then
       # Find a free file name for the backup file
       local i=0
@@ -119,8 +118,6 @@ create_symlink_to_home 'zsh/zshrc'
 create_symlink_to_home 'zsh/zlogin'
 create_symlink_to_home 'zsh/zlogout'
 create_symlink_to_home 'tmux.conf'
-create_symlink_to_home 'emacs.d'
-# TODO: Remove any existing .emacs file (so it doesn't override the .emacs.d directory)
 create_symlink_to_home 'vim'
 create_symlink_to_home 'vimrc'
 create_symlink_to_home 'gvimrc'
@@ -181,10 +178,6 @@ chmod -R -- go-rwx "$HOME"/.ssh
 
 mkdir -p -- "$HOME"/.vim-tmp
 chmod -- go-rwx "$HOME"/.vim-tmp
-
-mkdir -p -- "$HOME"/.tmp-emacs/backup
-mkdir -p -- "$HOME"/.tmp-emacs/autosave
-chmod -- go-rwx "$HOME"/.tmp-emacs
 
 chmod -R -- go-w "$JR_DOTFILES"
 

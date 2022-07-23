@@ -7,7 +7,6 @@ export HOMEBREW_NO_INSTALL_CLEANUP=1
 # Disable homebrew auto-update
 export HOMEBREW_NO_AUTO_UPDATE=1
 
-EMACSCLIENT="${HOMEBREW_PREFIX}/bin/emacsclient"
 function jr_open {
     /usr/bin/open "${@}"
 }

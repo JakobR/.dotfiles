@@ -63,30 +63,6 @@ function mkm {
     fi
 }
 
-function mkec {
-    if (( $# != 1 )) then
-        echo "mkec: please pass exactly one argument"
-        return 1
-    fi
-    local cursor_pos
-    cursor_pos="$(mk -p emacs "$1")"
-    if (( $? == 0 )) then
-        ec "+${cursor_pos}" "$1"
-    fi
-}
-
-function mke {
-    if (( $# != 1 )) then
-        echo "mke: please pass exactly one argument"
-        return 1
-    fi
-    local cursor_pos
-    cursor_pos="$(mk -p emacs "$1")"
-    if (( $? == 0 )) then
-        e "+${cursor_pos}" "$1"
-    fi
-}
-
 # Open today's journal entry.
 # Can shift day with ±number as first argument (e.g., "mj -1" for yesterday's entry).
 function mj {
