@@ -127,3 +127,6 @@
 [submodule "vim/pack/plugins/start/undotree"]
 	path = vim/pack/plugins/start/undotree
 	url = https://github.com/mbbill/undotree
+[submodule "vim/pack/plugins/start/kmonad-vim"]
+	path = vim/pack/plugins/start/kmonad-vim
+	url = https://github.com/kmonad/kmonad-vim.git
