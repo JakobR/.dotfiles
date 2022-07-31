@@ -14,18 +14,6 @@ highlight MatchParen gui=bold guibg=green guifg=black
 if has("gui_macvim")
   set guifont=Menlo:h14
 
-  " Cmd-\ toggles NERDTree
-  noremap <D-\> :NERDTreeTabsToggle<CR>
-  inoremap <D-\> <C-O>:NERDTreeTabsToggle<CR>
-  " Cmd-\ is frequently broken, but I am unable to reproduce it consistently
-  " Use Cmd=' as alternative
-  noremap <D-'> :NERDTreeTabsToggle<CR>
-  inoremap <D-'> <C-O>:NERDTreeTabsToggle<CR>
-
-  " Re-open NERDTree at current directory
-"  map <D-|> :NERDTree\ .<CR>
-"  imap <D-|> <C-O>:NERDTree\ .<CR>
-
   " Command-T for CtrlP
   macmenu &File.New\ Tab key=<D-T>
   noremap <D-t> :CtrlP<CR>
