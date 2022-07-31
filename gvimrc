@@ -97,6 +97,11 @@ elseif has('unix')   " This returns 1 on OSX as well, so be sure to keep it in t
 
     " Turn off menu bar
     set guioptions-=m
+
+    " Ctrl-/ to toggle comments
+    map <C-/> <Plug>CommentaryLine
+    vmap <C-/> <Plug>Commentary<CR>gv
+    imap <C-/> <C-O><C-/>
 endif
 
 let g:nerdtree_tabs_open_on_gui_startup=0
