@@ -280,7 +280,7 @@ autocmd FileType cmake setlocal commentstring=#\ %s
 autocmd FileType qmake setlocal commentstring=#\ %s
 autocmd FileType sparql setlocal commentstring=#\ %s
 autocmd FileType matlab setlocal commentstring=%\ %s
-autocmd FileType c,cpp,cs,java setlocal commentstring=//\ %s
+autocmd FileType c,cpp,cs,java,arduino setlocal commentstring=//\ %s
 autocmd FileType smt2 setlocal commentstring=;;\ %s
 autocmd FileType tptp setlocal commentstring=%\ %s
 
