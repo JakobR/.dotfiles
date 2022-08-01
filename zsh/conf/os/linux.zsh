@@ -14,6 +14,7 @@ function jr_open {
 }
 
 alias gdate="date"
+alias dtr='$HOME/server/dango/transmission-remote.sh'
 
 # Fixup terminfo
 if [[ "$TERM_PROGRAM" == "iTerm.app" ]] then

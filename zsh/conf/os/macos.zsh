@@ -11,7 +11,6 @@ function jr_open {
     /usr/bin/open "${@}"
 }
 
-alias dtw='$HOME/server/dango/transmission-web.sh -f'
 alias dtr='$HOME/server/dango/transmission-remote.sh'
 alias airport='/System/Library/PrivateFrameworks/Apple80211.framework/Versions/Current/Resources/airport'
 alias pbclear='echo -n | pbcopy'
