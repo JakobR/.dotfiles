@@ -309,16 +309,6 @@ let g:html_indent_inctags = "body,head,li"
 let g:html_indent_script1 = "inc"
 let g:html_indent_style1 = "inc"
 
-" open NERDTree on the right side
-let g:NERDTreeWinPos="right"
-" open files/directories with single click
-"let g:NERDTreeMouseMode=3
-
-let g:NERDTreeChDirMode=2
-
-map  <leader>' :NERDTreeTabsToggle<CR>
-imap <leader>' <C-O>:NERDTreeTabsToggle<CR>
-
 let g:ctrlp_match_window_bottom = 0
 let g:ctrlp_match_window_reversed = 0
 let g:ctrlp_max_height = 15
@@ -480,11 +470,6 @@ if v:version > 704 || (v:version == 704 && has('patch314'))
     set shortmess+=c
 endif
 
-
-" " make YCM compatible with UltiSnips (using supertab)
-" let g:ycm_key_list_select_completion = ['<C-n>', '<Down>']
-" let g:ycm_key_list_previous_completion = ['<C-p>', '<Up>']
-" let g:SuperTabDefaultCompletionType = '<C-n>'
 " " better key bindings for UltiSnipsExpandTrigger
 " let g:UltiSnipsExpandTrigger = "<tab>"
 " let g:UltiSnipsJumpForwardTrigger = "<tab>"
@@ -494,121 +479,9 @@ let g:UltiSnipsJumpForwardTrigger = "<C-j>"
 let g:UltiSnipsJumpBackwardTrigger = "<C-k>"
 
 set completeopt-=preview
-let g:ycm_add_preview_to_completeopt = 0
 autocmd FileType c,cpp setlocal completeopt+=preview
 
-let g:ycm_allow_changing_updatetime = 0
-
-let g:ycm_enable_diagnostic_signs = 0
-
-" Load .ycm_extra_conf.py only in my own projects
-let g:ycm_extra_conf_globlist = ['!~/code/other/*','~/code/*','~/Documents/Uni/*','!~/*']
-let g:ycm_global_ycm_extra_conf = $JR_DOTFILES . '/ycm_extra_conf.py'
-" Key to invoke semantic completion. Useful for searching top-level functions
-" and classes. (By default, semantic completion is only triggered
-" automatically after typing `.`, `->`, and `::`).
-" See https://github.com/Valloric/YouCompleteMe#the-gycm_key_invoke_completion-option
-let g:ycm_key_invoke_completion = '<C-l>'
-
-" let b:delimitMate_expand_cr = 1
-
-let g:syntastic_always_populate_loc_list = 1
-let g:ycm_always_populate_location_list = 1
-
-let g:ycm_language_server =
-\ [
-\   {
-\     'name': 'rust',
-\     'cmdline': ['rust-analyzer'],
-\     'filetypes': ['rust'],
-\     'project_root_files': ['Cargo.toml']
-\   }
-\ ]
-
-let g:syntastic_aggregate_errors = 1
-
-let g:syntastic_mode_map = {
-    \ "mode": "active",
-    \ "active_filetypes": [],
-    \ "passive_filetypes": ["java", "tex", "haskell", "rust"] }
-function RunSyntasticAndJumpToError()
-    if &ft == 'haskell'
-        echoerr 'TODO: implement RunSyntasticAndJumpToError for ft=haskell'
-    else
-        " Run Syntastic for everything else
-        if exists('b:syntastic_mode')
-            let l:old_syntastic_mode = b:syntastic_mode
-        endif
-        " Don't check twice if this is an active filetype
-        let b:syntastic_mode = 'passive'
-        write
-        SyntasticCheck
-        if exists('l:old_syntastic_mode')
-            let b:syntastic_mode = l:old_syntastic_mode
-        else
-            unlet b:syntastic_mode
-        endif
-        Errors
-        lclose
-        " If there are, in fact, errors, the ll command will jump to the first one
-        " and thus replace this echoed message with the message from syntastic
-        echo 'No errors'
-        silent! ll 1
-    endif
-endfunction
-nnoremap <Leader>e :call RunSyntasticAndJumpToError()<CR>
-
-" Don't need pylint in addition to flake8
-let g:syntastic_python_checkers = ['python', 'flake8']  ", 'mypy']
-" Ignore errors that are more annoying than helpful
-" E501 is "line too long"
-let g:syntastic_python_flake8_post_args = '--ignore=E501,W503'
-" Use python3 by default
-let g:syntastic_python_python_exec = 'python3'
-let g:syntastic_python_flake8_exe = 'python3 -mflake8'
-" python3 for semantic completion
-let g:ycm_python_binary_path = '/usr/local/bin/python3'
-
-" Allow switching to python 2 for specific buffers
-function UsePython2()
-  let b:syntastic_python_python_exec = 'python2'
-  let b:syntastic_python_flake8_exe = 'python2 -mflake8'
-  " let b:ycm_python_binary_path = '/usr/local/bin/python2'  " not sure whether this works...
-endfunction
-
 let python_highlight_all = 1
-
-" no need to have both lacheck and chktex
-let g:syntastic_tex_checkers = ['chktex']
-
-let g:syntastic_haskell_checkers = ['hlint']
-let g:ycm_semantic_triggers = {'haskell' : ['.']}
-let g:necoghc_enable_detailed_browse = 1
-autocmd FileType haskell,lhaskell setlocal omnifunc=necoghc#omnifunc
-
-function ShowType()
-    if index(['c', 'cpp'], &filetype) != -1
-        " C and C++ type information via YouCompleteMe
-        if exists(':YcmCompleter')
-            YcmCompleter GetType
-        else
-            echoerr ":YcmCompleter is not available."
-        endif
-    elseif &ft == 'haskell'
-        if exists('g:did_coc_loaded')
-            call CocAction('doHover')
-        else
-            echoerr "Coc not loaded"
-        endif
-    else
-        echoerr "No type information for filetype " . &filetype
-    endif
-endfunction
-nnoremap <Leader>t :call ShowType()<CR>
-
-" TODO: If GoTo doesn't work, that means YCM is currently compiling your file. Consider using GoToImprecise to not re-trigger compilation.
-autocmd FileType c,cpp,rust nnoremap <buffer> <C-]> :YcmCompleter GoTo<CR>
-
 
 augroup Templating
     autocmd!

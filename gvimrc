@@ -35,10 +35,6 @@ if has("gui_macvim")
   noremap <D-D> :split<CR>
   inoremap <D-D> <C-O>:split<CR>
 
-  " Command-E to run syntastic (for passively checked filetypes)
-  noremap <D-e> :call RunSyntasticAndJumpToError()<CR>
-  inoremap <D-e> <C-O>:call RunSyntasticAndJumpToError()<CR>
-
   " Command-][ to increase/decrease indentation
   vmap <D-]> >gv
   vmap <D-[> <gv
@@ -103,8 +99,6 @@ elseif has('unix')   " This returns 1 on OSX as well, so be sure to keep it in t
     vmap <C-/> <Plug>Commentary<CR>gv
     imap <C-/> <C-O><C-/>
 endif
-
-let g:nerdtree_tabs_open_on_gui_startup=0
 
 " More beautiful indent guides:
 let g:indentLine_color_gui = '#eee8d5'
