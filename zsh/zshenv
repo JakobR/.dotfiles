@@ -47,8 +47,15 @@ if [[ ! -v IN_NIX_SHELL ]] then
     export PATH="$HOME/.local/bin:$PATH"
 
     # Rust
-    export CARGO_TARGET_DIR=".cargo-target/"
-    export PATH=$HOME/.cargo/bin:$PATH
+    export CARGO_HOME="$HOME/.cache/cargo"
+    export PATH="$CARGO_HOME/bin:$PATH"
+    # Try using a dynamic cargo dir, outside the source tree
+    function cargo {
+        local name="$(pwd | sed "s|$HOME/||" | sed "s|/|%|g")"
+        local dir="$HOME/.cache/build/$name"
+        CARGO_TARGET_DIR="$dir" command cargo "${@}"
+    }
+    #export CARGO_TARGET_DIR=".cargo-target/"
 
     # Haskell
     export PATH="$HOME/.cabal/bin:$PATH"
