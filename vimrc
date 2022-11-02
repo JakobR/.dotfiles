@@ -286,7 +286,9 @@ autocmd FileType tptp setlocal commentstring=%\ %s
 
 let g:tex_flavor = "latex"   " Don't set the filetype to `plaintex` when creating new files
 let g:tex_comment_nospell=1  " No spell check in LaTeX comments
-let g:vimtex_view_method = 'skim'
+if has("gui_macvim")
+    let g:vimtex_view_method = 'skim'
+endif
 " let g:vimtex_fold_enabled=0
 let g:vimtex_fold_manual=1
 " disable extended highlighting of matching delimiters (it seems to be messing up the cursor)
