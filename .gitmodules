@@ -127,3 +127,6 @@
 [submodule "vim/pack/plugins/start/kmonad-vim"]
 	path = vim/pack/plugins/start/kmonad-vim
 	url = https://github.com/kmonad/kmonad-vim.git
+[submodule "vim/pack/plugins/start/vim-ledger"]
+	path = vim/pack/plugins/start/vim-ledger
+	url = https://github.com/ledger/vim-ledger
