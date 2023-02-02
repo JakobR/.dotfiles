@@ -40,6 +40,7 @@
     dsw = diff --cached --word-diff
 [push]
     default = simple
+    autoSetupRemote = true
 [include]
     path = ~/.gitconfig-local
 [filter "lfs"]
