@@ -101,10 +101,10 @@ function cdb {
             print -u 2 "$0: creating new build directory: ${build_dir}"
             if [[ ! -e "${build_root}" ]] then
                 local project_root="$(find_project_root)"
-                /bin/mkdir -p "${build_root}"
-                /bin/ln -s "${project_root}/.zsh_history" "${build_root}/.zsh_history"
+                mkdir -p "${build_root}"
+                ln -s "${project_root}/.zsh_history" "${build_root}/.zsh_history"
             fi
-            /bin/mkdir -p "${build_dir}"
+            mkdir -p "${build_dir}"
         fi
         cd "${build_dir}"
     else
