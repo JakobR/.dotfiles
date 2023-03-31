@@ -50,12 +50,13 @@ if [[ ! -v IN_NIX_SHELL ]] then
     export CARGO_HOME="$HOME/.cache/cargo"
     export PATH="$CARGO_HOME/bin:$PATH"
     # Try using a dynamic cargo dir, outside the source tree
-    function cargo {
-        local name="$(pwd | sed "s|$HOME/||" | sed "s|/|%|g")"
-        local dir="$HOME/.cache/build/$name"
-        CARGO_TARGET_DIR="$dir" command cargo "${@}"
-    }
-    #export CARGO_TARGET_DIR=".cargo-target/"
+    # TODO: this doesn't seem to work when there are dependencies
+    # function cargo {
+    #     local name="$(pwd | sed "s|$HOME/||" | sed "s|/|%|g")"
+    #     local dir="$HOME/.cache/build/$name"
+    #     CARGO_TARGET_DIR="$dir" command cargo "${@}"
+    # }
+    export CARGO_TARGET_DIR=".cargo-target/"
 
     # Haskell
     export PATH="$HOME/.cabal/bin:$PATH"
