@@ -172,9 +172,9 @@ local maximize = modifyFrame(function(win, f, screen, max)
     f.h = max.h
 end)
 
-hs.hotkey.bind(ctrl, 'Left', cycleLeft)
-hs.hotkey.bind(ctrl, 'Right', cycleRight)
-hs.hotkey.bind(ctrl, 'Up', maximize)
+-- hs.hotkey.bind(ctrl, 'Left', cycleLeft)
+-- hs.hotkey.bind(ctrl, 'Right', cycleRight)
+-- hs.hotkey.bind(ctrl, 'Up', maximize)
 hs.hotkey.bind(hyper, 'h', cycleLeft)
 hs.hotkey.bind(hyper, 'l', cycleRight)
 hs.hotkey.bind(hyper, 'k', maximize)
@@ -205,6 +205,7 @@ local function focusApp(name)
         if not hs.application.launchOrFocus(name) then
             hs.alert.show("Unable to focus application with name: " .. name)
         end
+        -- TODO: if the app is already focused, switch to the next window!
     end
 end
 
@@ -219,7 +220,7 @@ hs.hotkey.bind(hyper, 'q', focusApp('Skim'));
 hs.hotkey.bind({}, 'f17', focusApp('2Do'));  -- actually Hyper+W, but we cannot use that directly anymore, see https://apple.stackexchange.com/questions/373378/wifidiagnostics-files-filling-up-drive-even-with-logging-disabled
 hs.hotkey.bind(hyper, 'e', focusApp('iTerm'));
 hs.hotkey.bind(hyper, 'r', focusApp('Visual Studio Code'));
-hs.hotkey.bind(hyper, 't', focusApp('Music'));
+-- hs.hotkey.bind(hyper, 't', focusApp('Music'));
 
 -- ASDFG
 hs.hotkey.bind(hyper, 'a', focusApp('Anki'));
