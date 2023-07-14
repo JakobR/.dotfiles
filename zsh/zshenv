@@ -58,6 +58,9 @@ if [[ ! -v IN_NIX_SHELL ]] then
     # }
     export CARGO_TARGET_DIR=".cargo-target/"
 
+    # Lean
+    export PATH="$HOME/.elan/bin:$PATH"
+
     # Haskell
     export PATH="$HOME/.cabal/bin:$PATH"
     export PATH="$HOME/.ghcup/bin:$PATH"
