@@ -65,6 +65,8 @@ if has("gui_macvim")
   noremap  <D-b> :Make<CR>
   inoremap <D-b> <C-O>:Make<CR>
 
+  set guioptions+=k     " keep GUI window size the same when showing/hiding scroll bars
+
 elseif has('unix')   " This returns 1 on OSX as well, so be sure to keep it in the else block
     " See https://www.reddit.com/r/vim/comments/5oghfj/how_to_gracefully_degrade_font/
     set guifont=DejaVu\ Sans\ Mono\ Book\ 12,Ubuntu\ Mono\ 12,Monospace\ 12
