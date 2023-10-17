@@ -9,9 +9,12 @@ if [[ ! -v TPTP ]] then
 fi
 
 # Fix git-svn (it doesn't find the module 'SVN::Core' otherwise)
-export PERLLIB="${HOMEBREW_PREFIX}/opt/subversion/lib/perl5/site_perl/5.30.3/darwin-thread-multi-2level:$PERLLIB"
+export PERLLIB="${HOMEBREW_PREFIX:-/opt/homebrew}/opt/subversion/lib/perl5/site_perl/5.30.3/darwin-thread-multi-2level:$PERLLIB"
 
 # Certora build directory and key
 # source ~/work/certora/setup.sh
+
+export benchmarks="${HOME}/polysat-experiments/benchmarks"
+export alive="${benchmarks}/alive"
 
 # vim: ft=zsh
