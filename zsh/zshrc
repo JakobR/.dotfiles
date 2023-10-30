@@ -88,9 +88,7 @@ fpath=("${ZSH}/plugins/zsh-dwim" $fpath)
 fpath=("${ZSH}/plugins/zsh-syntax-highlighting" $fpath)
 fpath=("${ZSH}/plugins/nix" $fpath)
 fpath=("${ZSH}/plugins/nix-shell" $fpath)
-if type brew &>/dev/null; then
-    fpath=("$(brew --prefix)/share/zsh-completions" $fpath)
-fi
+fpath=("${ZSH}/plugins/zsh-completions/src" $fpath)
 
 source "${ZSH}/lib/compfix.zsh"
 # If completion insecurities exist, warn the user
