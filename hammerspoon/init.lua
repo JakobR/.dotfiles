@@ -231,13 +231,13 @@ hs.hotkey.bind(hyper, 'g', focusApp('Obsidian'));
 
 -- ZXCVB
 -- hs.hotkey.bind(hyper, 'z', focusApp('Skim'));
-hs.hotkey.bind(hyper, 'x', openURI('obsidian://open?vault=f53ffb447eca2a42'));  -- work notes
+-- hs.hotkey.bind(hyper, 'x', openURI('obsidian://open?vault=f53ffb447eca2a42'));  -- work notes, now merged into main vault 'kb'
 hs.hotkey.bind(hyper, 'c', focusApp('Calendar'));
 hs.hotkey.bind(hyper, 'v', focusApp('MacVim'));
 hs.hotkey.bind(hyper, 'b', focusApp('BibDesk'));
 
 -- other
-hs.hotkey.bind(hyper, 'o', openURI('obsidian://open?vault=kb'));
+-- hs.hotkey.bind(hyper, 'o', openURI('obsidian://open?vault=kb'));
 hs.hotkey.bind(hyper, 'p', focusApp('Preview'));
 hs.hotkey.bind(hyper, 'm', focusApp('Mail'));
 
