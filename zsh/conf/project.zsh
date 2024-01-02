@@ -39,6 +39,10 @@ function find_project_root {
     if [[ "$reldir" =~ '^\.cache/build/([^/]+)($|/)' ]] then
         # If we're inside the project's build folder, return the project's real root folder.
         dir="$HOME/projects/${match[1]}"
+        # unless the real root folder does not exist
+        if [[ ! -d "$dir" ]] then
+            dir="$HOME/.cache/build/${match[1]}"
+        fi
     else
         # Otherwise, find the project root by going up recursively
         while ! is_project_root "$dir"; do
