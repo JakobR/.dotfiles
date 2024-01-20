@@ -124,13 +124,6 @@ export GPG_TTY="$(tty)"
 export ZFS_COLOR=1
 alias color_test='for code in {000..255}; do print -P -- "$code: %F{$code}Test%f"; done | column -c 100'
 
-function o {
-    if [[ -z "${@}" ]] then
-        jr_open .
-    else
-        jr_open "${@}"
-    fi
-}
 
 setopt complete_aliases
 
@@ -212,6 +205,18 @@ case "$OSTYPE" in
         [[ -v WSL_DISTRO_NAME ]] && source "${ZSH}/conf/os/wsl.zsh"
         ;;
 esac
+
+# If no OS-specific "o" was defined, then do it here.
+if ! type "o" >/dev/null 2>/dev/null
+then
+    function o {
+        if [[ -z "${@}" ]] then
+            jr_open .
+        else
+            jr_open "${@}"
+        fi
+    }
+fi
 
 ## History file configuration
 [[ -z "$HISTFILE" ]] && HISTFILE="$HOME/.zsh_history"

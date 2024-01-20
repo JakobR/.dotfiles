@@ -2,16 +2,9 @@
 # Linux #
 #########
 
-function jr_open {
-    setopt local_options no_monitor
-    # ignore some specific warnings but keep showing others
-    nohup xdg-open "${@}" 2>&1 \
-        | grep -vF 'kf.service.services: KApplicationTrader: mimeType "x-scheme-handler/file" not found' \
-        | grep -vF 'kf.kio.core: The recently-used.xbel is not an XBEL file, overwriting.' \
-        &
-        # end
-    # could 'disown' to detach the process from the shell; but I'd like to see the output
-}
+# Use a simple alias.
+# With shell functions, the opened program would close whenever I close the shell where I started it from.
+alias o=xdg-open
 
 alias gdate="date"
 alias dtr="$HOME/server/dango/transmission-remote.sh"
