@@ -2,9 +2,9 @@
 # Linux #
 #########
 
-# Use a simple alias.
-# With shell functions, the opened program would close whenever I close the shell where I started it from.
-alias o=xdg-open
+function jr_open {
+    kde-open5 "${@}"
+}
 
 alias gdate="date"
 alias dtr="$HOME/server/dango/transmission-remote.sh"
