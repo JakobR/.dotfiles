@@ -41,14 +41,6 @@ if [[ ! -v IN_NIX_SHELL ]] then
     # Rust
     export CARGO_HOME="$HOME/.cache/cargo"
     export PATH="$CARGO_HOME/bin:$PATH"
-    # Try using a dynamic cargo dir, outside the source tree
-    # TODO: this doesn't seem to work when there are dependencies
-    # function cargo {
-    #     local name="$(pwd | sed "s|$HOME/||" | sed "s|/|%|g")"
-    #     local dir="$HOME/.cache/build/$name"
-    #     CARGO_TARGET_DIR="$dir" command cargo "${@}"
-    # }
-    export CARGO_TARGET_DIR=".cargo-target/"
 
     # Lean
     export PATH="$HOME/.elan/bin:$PATH"
@@ -186,6 +178,7 @@ source "${ZSH}/conf/iterm-tab-color.zsh"
 source "${ZSH}/conf/key-bindings.zsh"
 source "${ZSH}/conf/misc.zsh"
 source "${ZSH}/conf/project.zsh"
+source "${ZSH}/conf/rust.zsh"
 source "${ZSH}/conf/rr.zsh"
 source "${ZSH}/conf/rvm.zsh"
 source "${ZSH}/conf/sudo-prompt.zsh"
@@ -237,13 +230,12 @@ setopt multios                # allow multiple redirections, e.g.: 'date >foo | 
 
 
 ## Use per-project zsh history
-set_project_histfile
 function chpwd {
     # Note: chpwd is called whenever the current directory changes
-    if [[ $PWD != $OLDPWD ]] then
-        set_project_histfile
-    fi
+    set_project_histfile
+    ensure_cargo_target_symlink
 }
+chpwd
 
 # Enable direnv if installed
 if (( $+commands[direnv] )) then
