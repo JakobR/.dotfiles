@@ -26,7 +26,7 @@ function ensure_cargo_target_symlink {
         return 0
     fi
     local reldir="$(jr_realpath --relative-to="$HOME" "$dir")"
-    local name="${reldir//\//%}"  # replace every '/' by '%'
+    local name="cargo-${reldir//\//%}"  # replace every '/' by '%'
     local build_dir="$HOME/.cache/build/$name"
     echo "Linking cargo target: $target -> $build_dir"
     mkdir -p "$build_dir"
