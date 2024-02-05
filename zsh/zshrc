@@ -167,6 +167,7 @@ compinit -i -C -d "${ZSH_COMPDUMP}"
 source "${ZSH}/lib/clipboard.zsh"
 source "${ZSH}/lib/completion.zsh"
 source "${ZSH}/lib/git.zsh"
+source "${ZSH}/lib/jr_realpath.zsh"
 source "${ZSH}/lib/spectrum.zsh"
 source "${ZSH}/lib/urlencode.zsh"
 source "${ZSH}/lib/termsupport.zsh"     # requires lib/urlencode.zsh

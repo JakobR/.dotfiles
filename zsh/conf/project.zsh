@@ -11,21 +11,6 @@
 # that links back to the project.
 # could also have a link .jr_build in the project folder.
 
-if (( $+commands[grealpath] )) then
-    function jr_realpath {
-        grealpath "${@}"
-    }
-else
-    function jr_realpath {
-        realpath "${@}"
-    }
-fi
-
-# Print current directory relative to home folder.
-function rpwd {
-    jr_realpath --relative-to="$HOME" "$(pwd -r)"
-}
-
 # Test whether the argument is a project root folder.
 function is_project_root {
     [[ (-e "${1}/.git") || (-e "${1}/.zsh_history") || ("${1:P}" = "${HOME:P}") || ("$1" = "/") ]]
