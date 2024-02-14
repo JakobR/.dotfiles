@@ -423,18 +423,13 @@ endif
 autocmd BufWritePre * let &backupext = '-' . strftime("%Y%b%d-%X") . '~'
 set backup
 
-" Cursor shape in iTerm2
-if !has("gui_running") && ($TERM_PROGRAM ==# 'iTerm.app')
-  " from https://gist.github.com/andyfowler/1195581
-  "   tmux will only forward escape sequences to the terminal if surrounded by a DCS sequence
-  "   http://sourceforge.net/mailarchive/forum.php?thread_name=AANLkTinkbdoZ8eNR1X2UobLTeww1jFrvfJxTMfKSq-L%2B%40mail.gmail.com&forum_name=tmux-users
-  if exists('$TMUX')
-    let &t_SI = "\<Esc>Ptmux;\<Esc>\<Esc>]50;CursorShape=1\x7\<Esc>\\"
-    let &t_EI = "\<Esc>Ptmux;\<Esc>\<Esc>]50;CursorShape=0\x7\<Esc>\\"
-  else
-    let &t_SI = "\<Esc>]50;CursorShape=1\x7"
-    let &t_EI = "\<Esc>]50;CursorShape=0\x7"
-  endif
+" Cursor shape
+" This version seems to work on the terminals I'm using and more (iTerm2, Apple Terminal, Konsole, tmux, ...)
+" https://vim.fandom.com/wiki/Change_cursor_shape_in_different_modes#For_VTE_compatible_terminals_(urxvt,_st,_xterm,_gnome-terminal_3.x,_Konsole_KDE5_and_others),_wsltty_and_Windows_Terminal
+if !has("gui_running")
+    let &t_SI = "\<Esc>[6 q"
+    let &t_SR = "\<Esc>[4 q"
+    let &t_EI = "\<Esc>[2 q"
 endif
 
 " tab switching is too slow otherwise
