@@ -64,3 +64,5 @@
 	ff = only
 [init]
 	defaultBranch = main
+[merge]
+	conflictStyle = zdiff3
