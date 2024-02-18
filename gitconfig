@@ -50,6 +50,7 @@
     required = true
 [diff]
     colorMoved = dimmed-zebra
+	submodule = log
 ; [diff "pdf"]
 ;     # Only metadata
 ;     textconv = pdfinfo
@@ -66,3 +67,5 @@
 	defaultBranch = main
 [merge]
 	conflictStyle = zdiff3
+[status]
+	submoduleSummary = true
