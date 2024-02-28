@@ -50,6 +50,7 @@
     required = true
 [diff]
     colorMoved = dimmed-zebra
+    colorMovedWS = allow-indentation-change
 	submodule = log
 ; [diff "pdf"]
 ;     # Only metadata
