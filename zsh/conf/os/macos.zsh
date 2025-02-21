@@ -22,6 +22,11 @@ function dash {
     /usr/bin/open "dash://$1"
 }
 
+# Enable direnv if installed
+if (( $+commands[direnv] )) then
+    eval "$(direnv hook zsh)"
+fi
+
 
 #################################################################################
 # Some functions below are taken from                                           #
