@@ -127,11 +127,9 @@ create_symlink_to_home 'gitconfig'
 create_symlink_to_home 'gitattributes-global'
 create_symlink_to_home 'gitignore-global'
 create_symlink_to_home 'ghci'
-create_symlink_to_home 'chktexrc'
 create_symlink_to_home 'latexmkrc'
 create_symlink_to_home 'sqliterc'
 create_symlink_to_home 'inputrc'
-create_symlink_to_home 'gemrc'
 mkdir -p "${HOME}/.config"
 create_symlink "${JR_DOTFILES}/mk" "${HOME}/.config/mk"
 create_symlink "${JR_DOTFILES}/mpv" "${HOME}/.config/mpv"
